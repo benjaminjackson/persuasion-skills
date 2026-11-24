@@ -229,6 +229,7 @@ def crawl(start_url: str, depth: int, max_pages: int) -> list[dict]:
 
 
 def cmd_fetch(args) -> int:
+    require_api_key()
     source = args.source
     is_url = source.startswith(("http://", "https://"))
     if is_url and args.depth > 0:
@@ -295,9 +296,17 @@ def sdk():
     return typesafe_sdk
 
 
-def make_client():
+def require_api_key() -> None:
+    """Stop with a clear message when TYPESAFE_API_KEY is missing, so the run fails before any work is done."""
     if not os.environ.get("TYPESAFE_API_KEY"):
-        raise SystemExit("TYPESAFE_API_KEY is not set in this shell.")
+        raise SystemExit(
+            "TYPESAFE_API_KEY is not set in this shell. "
+            "Set it to a TypeSafe API key (export TYPESAFE_API_KEY=...) and run again."
+        )
+
+
+def make_client():
+    require_api_key()
     module = sdk()
     model = os.environ.get("TYPESAFE_DEFAULT_MODEL", "jev-latest")
     retry = module.RetryPolicy(max_retries=5, backoff_max=8.0, timeout=180.0)

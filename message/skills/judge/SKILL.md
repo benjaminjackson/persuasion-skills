@@ -24,6 +24,16 @@ uv run --script "${CLAUDE_PLUGIN_ROOT}/skills/judge/scripts/judge.py" <subcomman
 
 Write `messages.json`, `cards.json`, `findings.json`, `suggestions.json` and `verified.json` to a scratch directory you own, and give every `--out` an absolute path. Never write them next to the script.
 
+## 0. Check the API key
+
+Before anything else, check that the key is set, without printing it:
+
+```
+[ -n "$TYPESAFE_API_KEY" ] && echo set || echo missing
+```
+
+If it is missing, stop and tell the person: this skill needs `TYPESAFE_API_KEY` set to a TypeSafe API key in the shell Claude Code runs in, and they must set it and restart the session. Do not gather input, fetch, or write cards until it is set. `fetch`, `score` and `verify` also refuse to run without it.
+
 ## 1. Gather the input
 
 Figure out what you are judging before you touch the script:
