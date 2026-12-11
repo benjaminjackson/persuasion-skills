@@ -57,7 +57,41 @@ The rulebook is drawn from:
 
 ### Before you run it
 
-`/message:judge` needs [uv](https://docs.astral.sh/uv/) installed, and the environment variable `TYPESAFE_API_KEY` set to a valid TypeSafe API key. The script checks that the key is present; it never prints or logs its value.
+The judge needs two things on your computer: a free helper program called uv, and a TypeSafe API key. You do each one once.
+
+#### What TypeSafe and Jev are
+
+TypeSafe is a company that makes AI models for making judgments. Jev is the name of their model. Claude writes and rewrites; Jev does the scoring. Each time the judge asks "does this message lead with a shared value?", Jev gives back a number between 0 and 1. To use Jev, you need an API key. An API key is a long password that tells TypeSafe the requests come from your account.
+
+#### Step 1: Get your TypeSafe API key
+
+1. Go to [console.typesafe.ai](https://console.typesafe.ai/) and make an account.
+2. Open the [API keys page](https://console.typesafe.ai/keys) and create a new key.
+3. Copy the key. Keep it private, like a password. Do not paste it into a chat, an email, or a shared document.
+
+#### Step 2: Save the key on your computer
+
+Open the Terminal app. On a Mac, press Command and Space, type `Terminal`, and press Return. Paste this line, put your key between the quotation marks in place of `paste-your-key-here`, and press Return:
+
+```
+echo 'export TYPESAFE_API_KEY="paste-your-key-here"' >> ~/.zshrc
+```
+
+This saves the key in a settings file that Terminal reads each time it opens. You see no message when it works.
+
+#### Step 3: Install uv
+
+In the same Terminal window, paste this line and press Return:
+
+```
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+#### Step 4: Restart Claude Code
+
+Close the Terminal window, open a new one, and start Claude Code again. Claude Code reads the key only when it starts, so this step is necessary.
+
+To check that it worked, type `/message:judge`. If the key is missing, the judge stops and tells you so before it does any work. The judge never shows or records the key itself.
 
 ## Author
 
