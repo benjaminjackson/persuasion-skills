@@ -61,13 +61,13 @@ The judge needs two things on your computer: a free helper program called uv, an
 
 #### What TypeSafe and Jev are
 
-TypeSafe is a company that makes AI models for making judgments. Jev is the name of their model. Claude writes and rewrites; Jev does the scoring. Each time the judge asks "does this message lead with a shared value?", Jev gives back a number between 0 and 1. To use Jev, you need an API key. An API key is a long password that tells TypeSafe the requests come from your account.
+TypeSafe is a company that makes AI models for making judgments. Jev is the name of their model. Claude writes the suggested rewrites, and Jev gives the scores. Each time the judge asks "does this message lead with a shared value?", Jev gives back a number between 0 and 1. To use Jev, you need an API key. An API key is a long password that tells TypeSafe the requests come from your account.
 
 #### Step 1: Get your TypeSafe API key
 
 1. Go to [console.typesafe.ai](https://console.typesafe.ai/) and make an account.
 2. Open the [API keys page](https://console.typesafe.ai/keys) and create a new key.
-3. Copy the key. Keep it private, like a password. Do not paste it into a chat, an email, or a shared document.
+3. Copy the key. Keep it private. Do not paste it into a chat, an email, or a shared document.
 
 #### Step 2: Save the key on your computer
 
@@ -89,7 +89,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 #### Step 4: Restart Claude Code
 
-Close the Terminal window, open a new one, and start Claude Code again. Claude Code reads the key only when it starts, so this step is necessary.
+Close the Terminal window, open a new one, and start Claude Code again. Claude Code reads the key only when it starts.
 
 To check that it worked, type `/message:judge`. If the key is missing, the judge stops and tells you so before it does any work. The judge never shows or records the key itself.
 
